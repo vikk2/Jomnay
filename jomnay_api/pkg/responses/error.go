@@ -17,7 +17,7 @@ func NewErrorResponse(messageID string, err error) *ErrorResponse {
 
 // with status changes the http status
 func (e *ErrorResponse) WithStatus(status int) *ErrorResponse {
-	e.Status = status;
+	e.Status = status
 	return e
 }
 
@@ -28,5 +28,3 @@ func (e *ErrorResponse) Error() string {
 	}
 	return e.MessageID
 }
-
-

@@ -3,6 +3,7 @@ package router
 import (
 	"jomnay-api/pkg/constants"
 	"jomnay-api/pkg/http/response"
+	"jomnay-api/pkg/translate"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/cors"
@@ -19,7 +20,7 @@ func New() *fiber.App {
 	app.Use(cors.New())
 
 	app.Get("/health", func(c fiber.Ctx) error {
-		return c.JSON(fiber.Map{"status": "ok"})
+		return c.JSON(fiber.Map{"status": "ok", "message": translate.Translate(c, "health_ok")})
 	})
 
 	app.Get("/demo", func(c fiber.Ctx) error {

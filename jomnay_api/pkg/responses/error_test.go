@@ -33,5 +33,3 @@ func TestError_NilErr(t *testing.T) {
 		t.Errorf("Error() = %q, want %q", got, want)
 	}
 }
-
-
