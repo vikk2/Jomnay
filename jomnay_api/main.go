@@ -5,6 +5,7 @@ import (
 
 	"jomnay-api/configs"
 	"jomnay-api/configs/database"
+	"jomnay-api/handler"
 	"jomnay-api/pkg/i18n"
 	"jomnay-api/router"
 )
@@ -19,6 +20,7 @@ func main() {
 	defer db.Close()
 
 	app := router.New()
+	handler.NewServiceHandler(app, db)
 
 	addr := cfg.Host + ":" + cfg.Port
 	log.Fatal(app.Listen(addr))

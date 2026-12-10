@@ -1,0 +1,16 @@
+package handler
+
+import (
+	"jomnay-api/internal/auth"
+
+	"github.com/gofiber/fiber/v3"
+	"github.com/jmoiron/sqlx"
+)
+
+// NewServiceHandler registers every module's routes
+func NewServiceHandler(app *fiber.App, db *sqlx.DB) {
+	// public routes
+	auth.NewAuthRoute(app, db)
+
+	// protected routes com after the JWT middleware
+}
