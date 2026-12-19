@@ -14,6 +14,7 @@ import (
 type AuthRepo interface {
 	Create(ctx context.Context, u *User) *responses.ErrorResponse
 	FindByEmail(ctx context.Context, email string) (*User, *responses.ErrorResponse)
+	FindByID(ctx context.Context, id int64) (*User, *responses.ErrorResponse)
 }
 
 type AuthRepoImpl struct {
@@ -46,6 +47,19 @@ func (r *AuthRepoImpl) FindByEmail(ctx context.Context, email string) (*User, *r
 
 	var u User
 	if err := r.db.GetContext(ctx, &u, query, email); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, responses.NewErrorResponse("user_not_found", err).WithStatus(http.StatusNotFound)
+		}
+		return nil, responses.NewErrorResponse("internal_error", err).WithStatus(http.StatusInternalServerError)
+	}
+	return &u, nil
+}
+
+func (r *AuthRepoImpl) FindByID(ctx context.Context, id int64) (*User, *responses.ErrorResponse) {
+	query := `SELECT id, name, email, password_hash, default_currency, created_at, updated_at, deleted_at FROM tbl_users WHERE id = $1 AND deleted_at is NULL`
+
+	var u User
+	if err := r.db.GetContext(ctx, &u, query, id); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, responses.NewErrorResponse("user_not_found", err).WithStatus(http.StatusNotFound)
 		}

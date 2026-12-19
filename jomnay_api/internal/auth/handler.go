@@ -3,6 +3,7 @@ package auth
 import (
 	"jomnay-api/pkg/constants"
 	"jomnay-api/pkg/http/response"
+	"jomnay-api/pkg/middleware"
 	"jomnay-api/pkg/translate"
 	"jomnay-api/pkg/utils"
 	"log"
@@ -51,4 +52,19 @@ func (h *AuthHandler) Login(c fiber.Ctx) error {
 	}
 
 	return c.Status(fiber.StatusOK).JSON(response.NewResponse(translate.Translate(c, "login_success"), constants.LoginSuccess, user))
+}
+
+func (h *AuthHandler) Me(c fiber.Ctx) error {
+	uCtx, ok := middleware.UserFromCtx(c); 
+	if !ok {
+		return c.Status(fiber.StatusUnauthorized).JSON(response.NewResponseError(translate.Translate(c, "unauthorized"), constants.Unauthorized, nil))
+	}
+
+	user, errRes := h.Service.Me(c.Context(), uCtx)
+	if errRes != nil {
+		log.Printf("Me: %v", errRes)
+		return c.Status(errRes.Status).JSON(response.NewResponseError(translate.Translate(c, errRes.MessageID), constants.GetMeFailed, nil))
+	}
+
+	return c.Status(fiber.StatusOK).JSON(response.NewResponse(translate.Translate(c, "get_me_success"), constants.GetMeSuccess, user))
 }

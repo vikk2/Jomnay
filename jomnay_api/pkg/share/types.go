@@ -5,3 +5,5 @@ type UserContext struct {
 	UserID int64
 	Email  string
 }
+
+const UserContextKey = "UserContext"

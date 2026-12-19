@@ -3,6 +3,7 @@ package auth
 import (
 	"context"
 	"jomnay-api/pkg/responses"
+	"jomnay-api/pkg/share"
 	"jomnay-api/pkg/token"
 	"net/http"
 
@@ -13,6 +14,7 @@ import (
 type AuthService interface {
 	Register(ctx context.Context, req *RegisterRequest) (*User, *responses.ErrorResponse)
 	Login(ctx context.Context, req *LoginRequest) (*LoginResponse, *responses.ErrorResponse)
+	Me(ctx context.Context, uCtx *share.UserContext) (*User, *responses.ErrorResponse)
 }
 
 type AuthServiceImpl struct {
@@ -71,4 +73,8 @@ func (s *AuthServiceImpl) Login(ctx context.Context, req *LoginRequest) (*LoginR
 		ExpiresAt:   expiresAt,
 		User:        user,
 	}, nil
+}
+
+func (s *AuthServiceImpl) Me(ctx context.Context, uCtx *share.UserContext) (*User, *responses.ErrorResponse) {
+	return s.Repo.FindByID(ctx, uCtx.UserID)
 }

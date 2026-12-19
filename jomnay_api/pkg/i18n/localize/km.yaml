@@ -8,3 +8,4 @@ email_already_exists: "អ៊ីមែលនេះត្រូវបានចុ
 login_success: "បានចូលដោយជោគជ័យ"
 login_failed: "អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ"
 user_not_found: "រកមិនឃើញអ្នកប្រើប្រាស់"
+get_me_success: "បានទាញយកព័ត៌មានគណនី"
