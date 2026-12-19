@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"jomnay-api/pkg/responses"
 	"net/http"
@@ -12,6 +13,7 @@ import (
 
 type AuthRepo interface {
 	Create(ctx context.Context, u *User) *responses.ErrorResponse
+	FindByEmail(ctx context.Context, email string) (*User, *responses.ErrorResponse)
 }
 
 type AuthRepoImpl struct {
@@ -34,7 +36,20 @@ func (r *AuthRepoImpl) Create(ctx context.Context, u *User) *responses.ErrorResp
 		if errors.As(err, &pqErr) && pqErr.Code == "23505" {
 			return responses.NewErrorResponse("email_already_exists", err).WithStatus(http.StatusConflict)
 		}
-		return responses.NewErrorResponse("registered_failed", err).WithStatus(http.StatusInternalServerError)
+		return responses.NewErrorResponse("register_failed", err).WithStatus(http.StatusInternalServerError)
 	}
 	return nil
+}
+
+func (r *AuthRepoImpl) FindByEmail(ctx context.Context, email string) (*User, *responses.ErrorResponse) {
+	query := `SELECT id, name, email, password_hash, default_currency, created_at, updated_at, deleted_at FROM tbl_users WHERE LOWER(email) = $1 AND deleted_at is NULL`
+
+	var u User
+	if err := r.db.GetContext(ctx, &u, query, email); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, responses.NewErrorResponse("user_not_found", err).WithStatus(http.StatusNotFound)
+		}
+		return nil, responses.NewErrorResponse("internal_error", err).WithStatus(http.StatusInternalServerError)
+	}
+	return &u, nil
 }

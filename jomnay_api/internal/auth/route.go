@@ -10,4 +10,5 @@ func NewAuthRoute(app *fiber.App, db *sqlx.DB) {
 
 	auth := app.Group("/api/v1/auth")
 	auth.Post("/register", h.Register)
+	auth.Post("/login", h.Login)
 }
