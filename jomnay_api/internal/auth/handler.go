@@ -55,7 +55,7 @@ func (h *AuthHandler) Login(c fiber.Ctx) error {
 }
 
 func (h *AuthHandler) Me(c fiber.Ctx) error {
-	uCtx, ok := middleware.UserFromCtx(c); 
+	uCtx, ok := middleware.UserFromCtx(c)
 	if !ok {
 		return c.Status(fiber.StatusUnauthorized).JSON(response.NewResponseError(translate.Translate(c, "unauthorized"), constants.Unauthorized, nil))
 	}

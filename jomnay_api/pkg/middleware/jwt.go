@@ -27,7 +27,7 @@ func JWT() fiber.Handler {
 
 		c.Locals(share.UserContextKey, share.UserContext{
 			UserID: claims.UserID,
-			Email: claims.Email,
+			Email:  claims.Email,
 		})
 		return c.Next()
 	}

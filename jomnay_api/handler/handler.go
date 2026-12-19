@@ -2,6 +2,7 @@ package handler
 
 import (
 	"jomnay-api/internal/auth"
+	"jomnay-api/internal/category"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/jmoiron/sqlx"
@@ -13,4 +14,5 @@ func NewServiceHandler(app *fiber.App, db *sqlx.DB) {
 	auth.NewAuthRoute(app, db)
 
 	// protected routes com after the JWT middleware
+	category.NewCategoryRoute(app, db)
 }

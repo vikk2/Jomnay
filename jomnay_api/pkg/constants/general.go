@@ -7,4 +7,5 @@ const (
 	InvalidRequest   = 2003
 	Unauthorized     = 2005
 	InternalError    = 2007
+	InvalidID        = 2009
 )
