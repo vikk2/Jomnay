@@ -14,18 +14,18 @@ import (
 )
 
 type CategoryHandler struct {
-	Service CategoryService
+	Service   CategoryService
 	validator *utils.Validator
 }
 
 func NewCategoryHandler(db *sqlx.DB) *CategoryHandler {
 	return &CategoryHandler{
-		Service: NewCategoryServiceImpl(db),
+		Service:   NewCategoryServiceImpl(db),
 		validator: utils.NewValidator(),
 	}
 }
 
-// list 
+// list
 func (h *CategoryHandler) List(c fiber.Ctx) error {
 	uCtx, ok := middleware.UserFromCtx(c)
 	if !ok {
@@ -40,7 +40,7 @@ func (h *CategoryHandler) List(c fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(response.NewResponse(translate.Translate(c, "get_categories_success"), constants.GetCategoriesSuccess, categories))
 }
 
-// create 
+// create
 func (h *CategoryHandler) Create(c fiber.Ctx) error {
 	uCtx, ok := middleware.UserFromCtx(c)
 	if !ok {
@@ -69,7 +69,7 @@ func (h *CategoryHandler) Update(c fiber.Ctx) error {
 
 	id, err := parseID(c)
 	if err != nil {
-		return fail(c, fiber.StatusBadRequest, "invalid_id", constants.InvalidID, err)	
+		return fail(c, fiber.StatusBadRequest, "invalid_id", constants.InvalidID, err)
 	}
 
 	req := new(CategoryRequest)
@@ -94,7 +94,7 @@ func (h *CategoryHandler) Delete(c fiber.Ctx) error {
 
 	id, err := parseID(c)
 	if err != nil {
-		return fail(c, fiber.StatusBadRequest, "invalid_id", constants.InvalidID, err)	
+		return fail(c, fiber.StatusBadRequest, "invalid_id", constants.InvalidID, err)
 	}
 
 	errRes := h.Service.Delete(c.Context(), uCtx, id)

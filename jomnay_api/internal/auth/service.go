@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"jomnay-api/internal/category"
 	"jomnay-api/pkg/responses"
 	"jomnay-api/pkg/share"
 	"jomnay-api/pkg/token"
@@ -41,7 +42,7 @@ func (s *AuthServiceImpl) Register(ctx context.Context, req *RegisterRequest) (*
 		DefaultCurrency: req.DefaultCurrency,
 	}
 
-	if errRes := s.Repo.Create(ctx, user); errRes != nil {
+	if errRes := s.Repo.CreateWithCategories(ctx, user, category.Defaults(req.Lang)); errRes != nil {
 		return nil, errRes
 	}
 

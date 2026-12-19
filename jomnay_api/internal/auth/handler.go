@@ -30,6 +30,8 @@ func (h *AuthHandler) Register(c fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).JSON(response.NewResponseError(translate.Translate(c, "invalid_request"), constants.InvalidRequest, err))
 	}
 
+	req.Lang = c.Get("Accept-Language")
+
 	user, errRes := h.Service.Register(c.Context(), req)
 	if errRes != nil {
 		log.Printf("register: %v", errRes)

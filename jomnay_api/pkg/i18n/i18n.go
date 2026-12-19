@@ -30,3 +30,13 @@ func Init() {
 func Bundle() *goi18n.Bundle {
 	return bundle
 }
+
+// T translates id into lang (an Accept-Language value like "km" or "km-KH,km;q=0.9").
+// It falls back to the id itself if the key is missing.
+func T(lang, id string) string {
+	msg, err := goi18n.NewLocalizer(bundle, lang).Localize(&goi18n.LocalizeConfig{MessageID: id})
+	if err != nil {
+		return id
+	}
+	return msg
+}

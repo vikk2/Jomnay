@@ -100,6 +100,5 @@ func (r *CategoryRepoImpl) Delete(ctx context.Context, id, userID int64) *respon
 		return responses.NewErrorResponse("category_not_found", nil).WithStatus(http.StatusNotFound)
 	}
 
-
 	return nil
 }

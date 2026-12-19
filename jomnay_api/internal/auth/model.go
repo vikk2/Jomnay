@@ -25,6 +25,7 @@ type RegisterRequest struct {
 	Email           string `json:"email" validate:"required,email,max=255"`
 	Password        string `json:"password" validate:"required,min=8,max=72"`
 	DefaultCurrency string `json:"default_currency" validate:"omitempty,oneof=USD KHR"`
+	Lang            string `json:"-"`
 }
 
 type LoginRequest struct {
