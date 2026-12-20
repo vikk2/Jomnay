@@ -1,0 +1,41 @@
+name: API
+
+on:
+  push:
+    branches: [main]
+    paths: ["jomnay_api/**", ".github/workflows/api.yml"]
+  pull_request:
+    paths: ["jomnay_api/**", ".github/workflows/api.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: jomnay_api
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: jomnay_api/go.mod
+          cache-dependency-path: jomnay_api/go.sum
+
+      - name: Check formatting
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "Run 'go fmt ./...' on these files:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test -race -count=1 ./...
+
+      - name: Build
+        run: go build -o /dev/null .
