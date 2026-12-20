@@ -8,6 +8,7 @@ import (
 	"jomnay-api/handler"
 	"jomnay-api/pkg/i18n"
 	"jomnay-api/router"
+	_ "time/tzdata"
 )
 
 func main() {

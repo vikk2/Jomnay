@@ -8,6 +8,7 @@ import (
 	"github.com/jmoiron/sqlx"
 
 	"jomnay-api/pkg/cursor"
+	"jomnay-api/pkg/period"
 	"jomnay-api/pkg/responses"
 	"jomnay-api/pkg/share"
 	"jomnay-api/pkg/utils"
@@ -81,7 +82,7 @@ func (s *ExpenseServiceImpl) Delete(ctx context.Context, uCtx *share.UserContext
 
 // list returns one page if user's expenses for a month
 func (s *ExpenseServiceImpl) List(ctx context.Context, uCtx *share.UserContext, req *expenseListRequest) (*ExpensePage, *responses.ErrorResponse) {
-	from, to, err := monthRange(req.Month, s.loc)
+	from, to, err := period.MonthRange(req.Month, s.loc)
 	if err != nil {
 		return nil, responses.NewErrorResponse("invalid_request", err)
 	}
@@ -125,20 +126,4 @@ func (s *ExpenseServiceImpl) List(ctx context.Context, uCtx *share.UserContext, 
 		page.HasMore = true
 	}
 	return page, nil
-}
-
-// monthRange return first moment of the month, first moment of the next month. empty month means the current month
-func monthRange(month string, loc *time.Location) (time.Time, time.Time, error) {
-	var start time.Time
-	if month == "" {
-		now := time.Now().In(loc)
-		start = time.Date(now.Year(), now.Month(), 1, 0, 0, 0, 0, loc)
-	} else {
-		t, err := time.ParseInLocation("2006-01", month, loc)
-		if err != nil {
-			return time.Time{}, time.Time{}, err
-		}
-		start = t
-	}
-	return start, start.AddDate(0, 1, 0), nil
 }
