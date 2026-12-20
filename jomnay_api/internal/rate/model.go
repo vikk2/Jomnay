@@ -35,6 +35,6 @@ func (r *RateRequest) bind(c fiber.Ctx, v *utils.Validator) error {
 
 // cachedRate is what we store in Redis.
 type cachedRate struct {
-	KHRPerUSD float64   `json:"khr_per_usd"`
+	KHRPerUSD float6   `json:"khr_per_usd"`
 	UpdatedAt time.Time `json:"updated_at"`
 }
