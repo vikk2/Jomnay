@@ -15,4 +15,3 @@ final class Err<T> extends Result<T> {
 
   final Failure failure;
 }
-

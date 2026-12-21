@@ -31,9 +31,12 @@ Failure _toFailure(DioException e) {
 
   final res = e.response;
   final body = res?.data;
-  final message = (body is Map<String, dynamic> ? body['message'] as String? : null) ??
+  final message =
+      (body is Map<String, dynamic> ? body['message'] as String? : null) ??
       'Something went wrong, please try again';
-  final code = body is Map<String, dynamic> ? body['status_code'] as int? : null;
+  final code = body is Map<String, dynamic>
+      ? body['status_code'] as int?
+      : null;
 
   if (res?.statusCode == 401) {
     return UnauthorizedFailure(message);

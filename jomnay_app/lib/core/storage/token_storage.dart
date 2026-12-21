@@ -22,4 +22,6 @@ class TokenStorage {
   }
 }
 
-final tokenStorageProvider = Provider<TokenStorage>((ref) => TokenStorage(const FlutterSecureStorage()));
+final tokenStorageProvider = Provider<TokenStorage>(
+  (ref) => TokenStorage(const FlutterSecureStorage()),
+);

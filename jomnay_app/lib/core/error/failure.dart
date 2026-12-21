@@ -7,7 +7,9 @@ sealed class Failure {
 
 // no connection, timeout, or the server is unreachable
 final class NetworkFailure extends Failure {
-  const NetworkFailure([super.message = 'Cannot reach the server. Check your connection.']);
+  const NetworkFailure([
+    super.message = 'Cannot reach the server. Check your connection.',
+  ]);
 }
 
 // 401: no token, expired token, or wrong email/pass
@@ -22,4 +24,3 @@ final class ServerFailure extends Failure {
   final int? statusCode; // http status code
   final int? code; // status code (API own status code)
 }
-

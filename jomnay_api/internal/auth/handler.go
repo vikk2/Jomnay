@@ -44,7 +44,7 @@ func (h *AuthHandler) Register(c fiber.Ctx) error {
 func (h *AuthHandler) Login(c fiber.Ctx) error {
 	req := new(LoginRequest)
 	if err := req.bind(c, h.validator); err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(response.NewResponse(translate.Translate(c, "invalid_request"), constants.InvalidRequest, err))
+		return c.Status(fiber.StatusBadRequest).JSON(response.NewResponseError(translate.Translate(c, "invalid_request"), constants.InvalidRequest, err))
 	}
 
 	user, errRes := h.Service.Login(c.Context(), req)
